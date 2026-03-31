@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Yash Bharti — AI Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────── */
+:root{
+  --bg:#060912;--bg1:#0a0d1a;--bg2:#0f1324;
+  --glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.07);
+  --brd:rgba(255,255,255,.07);--brd2:rgba(255,255,255,.13);
+  --a1:#00e5ff;--a2:#7b61ff;--a3:#ff4ecd;--a4:#00ff9d;
+  --tx:#f0f3ff;--tx2:rgba(240,243,255,.55);--tx3:rgba(240,243,255,.3);
+  --grad:linear-gradient(135deg,var(--a1),var(--a2));
+  --grad2:linear-gradient(135deg,var(--a2),var(--a3));
+  --grad3:linear-gradient(135deg,var(--a1),var(--a4));
+  --glow1:0 0 60px rgba(0,229,255,.15),0 0 120px rgba(0,229,255,.05);
+  --glow2:0 0 60px rgba(123,97,255,.18),0 0 120px rgba(123,97,255,.06);
+  --r:14px;--r2:22px;--r3:32px;
+  --nav:64px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --t:.3s;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--bg);color:var(--tx);font-family:'Outfit',sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(0,229,255,.22)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:var(--a2);border-radius:4px}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;outline:none;font-family:'Outfit',sans-serif}
+img{display:block;max-width:100%}
+input,textarea,select{font-family:'Outfit',sans-serif;color:var(--tx)}
+
+/* ── LOADER ──────────────────────────────────────── */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .7s,visibility .7s}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-ring{width:48px;height:48px;border:2px solid var(--brd);border-top-color:var(--a1);border-radius:50%;animation:spin .8s linear infinite}
+.ld-name{font-family:'Fraunces',serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── NAV ─────────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;height:var(--nav);display:flex;align-items:center;padding:0 clamp(16px,4vw,56px);background:rgba(6,9,18,.75);backdrop-filter:blur(28px) saturate(180%);border-bottom:1px solid var(--brd);transition:background var(--t)}
+.nav-logo{font-family:'Fraunces',serif;font-size:20px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none;letter-spacing:-0.5px;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;list-style:none}
+.nav-links a{padding:7px 13px;border-radius:10px;font-size:14px;font-weight:500;color:var(--tx2);transition:color var(--t),background var(--t)}
+.nav-links a:hover,.nav-links a.on{color:var(--tx);background:var(--glass2)}
+.nav-links a.on{color:var(--a1)}
+.nav-cta{margin-left:12px;padding:8px 18px !important;border-radius:30px !important;background:var(--grad) !important;color:#fff !important;font-weight:600 !important;font-size:13.5px !important;box-shadow:0 4px 24px rgba(0,229,255,.25) !important}
+.nav-cta:hover{box-shadow:0 6px 36px rgba(0,229,255,.4) !important;transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer;margin-left:auto}
+.hbg span{display:block;width:20px;height:2px;background:var(--tx);border-radius:2px;transition:var(--t)}
+
+/* ── PAGE SYSTEM ────────────────────────────────── */
+.page{display:none;min-height:calc(100vh - var(--nav));padding-top:var(--nav);animation:pgIn .45s var(--ease) forwards}
+.page.on{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+
+/* ── SHARED ──────────────────────────────────────── */
+.lbl{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--a1);margin-bottom:10px}
+.lbl::before{content:'';display:block;width:20px;height:1px;background:var(--a1)}
+.h1{font-family:'Fraunces',serif;font-size:clamp(36px,6vw,62px);font-weight:900;line-height:1.05;letter-spacing:-1.5px}
+.h2{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.1;letter-spacing:-1px}
+.grad-tx{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad2-tx{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);backdrop-filter:blur(20px);transition:border-color var(--t),transform var(--t),box-shadow var(--t)}
+.card:hover{border-color:var(--brd2);transform:translateY(-4px);box-shadow:var(--glow2)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:50px;font-size:14px;font-weight:600;letter-spacing:.2px;transition:all var(--t);white-space:nowrap;border:none;cursor:pointer;font-family:'Outfit',sans-serif}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 4px 24px rgba(0,229,255,.22)}
+.btn-p:hover{box-shadow:0 8px 40px rgba(0,229,255,.4);transform:translateY(-2px)}
+.btn-o{background:transparent;border:1px solid var(--brd2);color:var(--tx)}
+.btn-o:hover{border-color:var(--a1);color:var(--a1);background:rgba(0,229,255,.05)}
+.btn-s{background:var(--glass);border:1px solid var(--brd);color:var(--tx2);padding:8px 15px;font-size:13px}
+.btn-s:hover{background:var(--glass2);color:var(--tx);border-color:var(--brd2)}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11.5px;font-family:'JetBrains Mono',monospace;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.14);color:var(--a1)}
+.divider{height:1px;background:var(--brd);margin:56px 0}
+.sec{padding:72px 0 88px}
+
+/* ── HOME ────────────────────────────────────────── */
+#home{position:relative;overflow:hidden;display:block !important;min-height:100vh;padding-top:var(--nav)}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.b1{width:560px;height:560px;background:radial-gradient(circle,rgba(0,229,255,.1) 0%,transparent 65%);top:-120px;left:-80px}
+.b2{width:640px;height:640px;background:radial-gradient(circle,rgba(123,97,255,.09) 0%,transparent 65%);bottom:-200px;right:-100px}
+.b3{width:400px;height:400px;background:radial-gradient(circle,rgba(255,78,205,.06) 0%,transparent 65%);top:30%;right:20%}
+.hero{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--nav));padding:64px clamp(16px,4vw,56px);max-width:1140px;margin:0 auto}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);border-radius:50px;font-size:12.5px;font-family:'JetBrains Mono',monospace;color:var(--a1);width:fit-content;margin-bottom:24px;animation:fadeUp .6s .2s both}
+.hero-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1);animation:blink 1.4s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-name{font-family:'Fraunces',serif;font-size:clamp(52px,10vw,112px);font-weight:900;line-height:.95;letter-spacing:-3px;animation:fadeUp .6s .35s both;margin-bottom:18px}
+.hero-role{font-family:'Outfit',sans-serif;font-size:clamp(18px,3vw,28px);font-weight:300;color:var(--tx2);letter-spacing:.2px;animation:fadeUp .6s .5s both;margin-bottom:24px;height:1.4em;overflow:hidden}
+.hero-role em{font-style:normal;font-weight:600;color:var(--tx)}
+#typed-cursor{color:var(--a1);animation:blink 1s step-end infinite}
+.hero-p{max-width:540px;font-size:16.5px;color:var(--tx2);line-height:1.8;animation:fadeUp .6s .65s both;margin-bottom:40px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .6s .8s both;margin-bottom:64px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:36px;animation:fadeUp .6s .95s both}
+.stat{display:flex;flex-direction:column;gap:3px}
+.stat-n{font-family:'Fraunces',serif;font-size:clamp(30px,4vw,42px);font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-l{font-size:12.5px;color:var(--tx3);font-weight:500;text-transform:uppercase;letter-spacing:.8px}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.4;animation:fadeUp 1s 1.2s both;pointer-events:none}
+.scroll-hint span{font-size:10px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+.scroll-ln{width:1px;height:32px;background:linear-gradient(var(--a1),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── ABOUT ───────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:52px}
+.about-body{font-size:16.5px;color:var(--tx2);line-height:1.85;margin-bottom:24px}
+.about-body strong{color:var(--tx)}
+.info-list{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.info-item{display:flex;align-items:center;gap:12px;padding:11px 15px;background:var(--glass);border:1px solid var(--brd);border-radius:12px;transition:border-color var(--t)}
+.info-item:hover{border-color:var(--brd2)}
+.info-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(0,229,255,.07);flex-shrink:0}
+.info-lbl{font-size:11px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-bottom:2px;letter-spacing:.5px}
+.info-val{font-size:14px;font-weight:500}
+.info-val a{color:var(--a1);transition:opacity var(--t)}
+.info-val a:hover{opacity:.75}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:20px;position:relative;padding-bottom:28px}
+.tl-item:last-child{padding-bottom:0}
+.tl-line-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-dot{width:13px;height:13px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(0,229,255,.5);flex-shrink:0;margin-top:4px}
+.tl-dot.v2{background:var(--grad2)}
+.tl-vline{width:1px;flex:1;background:var(--brd);margin-top:6px}
+.tl-card{flex:1;background:var(--glass);border:1px solid var(--brd);border-radius:var(--r);padding:18px 20px}
+.tl-yr{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--a1);margin-bottom:5px}
+.tl-title{font-weight:700;font-size:15px;margin-bottom:3px}
+.tl-sub{font-size:13px;color:var(--tx2)}
+.award-card{margin-top:28px;background:linear-gradient(135deg,rgba(0,229,255,.05),rgba(123,97,255,.07));border:1px solid rgba(0,229,255,.18);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:14px}
+.award-ico{font-size:28px}
+.award-title{font-weight:700;font-size:14px;margin-bottom:3px}
+.award-sub{font-size:13px;color:var(--tx2)}
+
+/* ── SKILLS ──────────────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:52px}
+.sk-card{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);padding:26px;transition:border-color var(--t),box-shadow var(--t)}
+.sk-card:hover{border-color:var(--brd2);box-shadow:var(--glow2)}
+.sk-ico{font-size:26px;margin-bottom:12px}
+.sk-title{font-weight:700;font-size:16px;margin-bottom:18px}
+.sk-rows{display:flex;flex-direction:column;gap:12px}
+.sk-row{display:flex;flex-direction:column;gap:5px}
+.sk-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:500}
+.sk-pct{color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:12px}
+.sk-track{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.sk-fill{height:100%;border-radius:4px;background:var(--grad);width:0;transition:width 1.4s var(--ease)}
+.sk-fill.v2{background:var(--grad2)}
+.sk-fill.v3{background:var(--grad3)}
+.soft-wrap{display:flex;flex-wrap:wrap;gap:9px;margin-top:40px}
+.soft-pill{padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;background:var(--glass);border:1px solid var(--brd);color:var(--tx2);transition:all var(--t)}
+.soft-pill:hover{background:rgba(123,97,255,.1);border-color:rgba(123,97,255,.3);color:var(--a2)}
+
+/* ── PROJECTS ────────────────────────────────────── */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;margin-top:52px}
+.proj-card{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;transition:all var(--t)}
+.proj-card:hover{border-color:var(--brd2);transform:translateY(-6px);box-shadow:var(--glow2)}
+.proj-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:56px;border-bottom:1px solid var(--brd);background:linear-gradient(135deg,rgba(0,229,255,.06),rgba(123,97,255,.1));position:relative;overflow:hidden}
+.proj-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.proj-img .proj-emoji{position:relative;z-index:1;font-size:52px}
+.proj-body{padding:22px;flex:1;display:flex;flex-direction:column}
+.proj-type{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--a2);margin-bottom:9px}
+.proj-title{font-weight:800;font-size:19px;margin-bottom:9px;font-family:'Fraunces',serif;line-height:1.2}
+.proj-desc{font-size:14px;color:var(--tx2);line-height:1.7;flex:1;margin-bottom:16px}
+.proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.st-tag{padding:2px 9px;border-radius:6px;font-size:11px;font-family:'JetBrains Mono',monospace;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.12);color:var(--a1)}
+.proj-links{display:flex;gap:9px}
+
+/* ── CERTIFICATES ────────────────────────────────── */
+.cert-desc{font-size:15.5px;color:var(--tx2);max-width:720px;line-height:1.8;margin-bottom:36px}
+.cert-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:28px}
+.cert-search{display:flex;align-items:center;gap:9px;padding:9px 15px;background:var(--glass);border:1px solid var(--brd);border-radius:12px;flex:1;min-width:180px;max-width:360px;transition:border-color var(--t)}
+.cert-search:focus-within{border-color:var(--a1)}
+.cert-search input{background:none;border:none;outline:none;font-size:14px;color:var(--tx);flex:1}
+.cert-search input::placeholder{color:var(--tx3)}
+.cert-badge{padding:6px 13px;border-radius:20px;font-size:12.5px;font-family:'JetBrains Mono',monospace;background:rgba(123,97,255,.1);border:1px solid rgba(123,97,255,.2);color:var(--a2)}
+.cert-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.ctab{padding:8px 18px;border-radius:50px;font-size:13px;font-weight:600;border:1px solid var(--brd);background:var(--glass);color:var(--tx2);cursor:pointer;transition:all var(--t)}
+.ctab:hover{border-color:var(--brd2);color:var(--tx)}
+.ctab.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(0,229,255,.2)}
+.cat-section{margin-bottom:48px}
+.cat-head{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;font-family:'Fraunces',serif;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--brd)}
+.cat-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.cat-ico.ai{background:rgba(0,229,255,.1)}
+.cat-ico.cloud{background:rgba(123,97,255,.1)}
+.cat-ico.pro{background:rgba(255,78,205,.1)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+.cert-card{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);padding:18px;display:flex;flex-direction:column;gap:11px;transition:all var(--t);position:relative;overflow:hidden}
+.cert-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.cert-card:hover{border-color:var(--brd2);transform:translateY(-4px);box-shadow:var(--glow2)}
+.cert-card:hover::before{transform:scaleX(1)}
+.cert-thumb{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cert-thumb.ai{background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.14)}
+.cert-thumb.cloud{background:rgba(123,97,255,.07);border:1px solid rgba(123,97,255,.14)}
+.cert-thumb.pro{background:rgba(255,78,205,.07);border:1px solid rgba(255,78,205,.14)}
+.cert-img-thumb{width:100%;height:72px;border-radius:9px;object-fit:cover;border:1px solid var(--brd)}
+.cert-row1{display:flex;align-items:flex-start;gap:11px}
+.cert-title{font-weight:700;font-size:13.5px;line-height:1.35;flex:1}
+.cert-org{font-size:12px;color:var(--tx2)}
+.cert-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--a1);padding:2px 9px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.11);border-radius:5px;width:fit-content}
+.cert-btns{display:flex;gap:7px;margin-top:2px}
+.cert-btn{flex:1;padding:7px;border-radius:9px;font-size:12px;font-weight:600;border:1px solid var(--brd);background:var(--glass);color:var(--tx2);cursor:pointer;transition:all var(--t);display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Outfit',sans-serif}
+.cert-btn:hover{background:var(--glass2);color:var(--tx);border-color:var(--brd2)}
+.cert-btn.prim{background:rgba(0,229,255,.08);border-color:rgba(0,229,255,.18);color:var(--a1)}
+.cert-btn.prim:hover{background:rgba(0,229,255,.15)}
+.cert-btn:disabled{opacity:.4;cursor:default}
+.no-certs{text-align:center;padding:60px;color:var(--tx2);font-size:15px}
+
+/* ── RESUME ──────────────────────────────────────── */
+.resume-layout{display:grid;grid-template-columns:280px 1fr;gap:32px;margin-top:52px}
+.res-card{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);padding:26px;margin-bottom:18px}
+.res-ico{font-size:40px;margin-bottom:11px}
+.res-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.res-sub{font-size:13px;color:var(--tx2);margin-bottom:18px;line-height:1.6}
+.res-dl-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;background:var(--grad);border-radius:11px;font-size:14px;font-weight:700;color:#fff;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,229,255,.2);transition:all var(--t);font-family:'Outfit',sans-serif}
+.res-dl-btn:hover{box-shadow:0 6px 32px rgba(0,229,255,.38);transform:translateY(-2px)}
+.res-dl-btn:disabled{opacity:.5;transform:none;cursor:default}
+.res-tip{background:rgba(123,97,255,.06);border:1px solid rgba(123,97,255,.14);border-radius:14px;padding:14px;font-size:13px;color:var(--tx2);line-height:1.65}
+.res-viewer{width:100%;height:680px;border-radius:var(--r2);border:1px solid var(--brd);background:var(--glass);overflow:hidden;position:relative}
+.res-viewer iframe{width:100%;height:100%;border:none}
+.res-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;color:var(--tx2)}
+.res-ph span{font-size:52px}
+.res-ph p{font-size:14px;text-align:center;max-width:260px;line-height:1.7}
+
+/* ── CONTACT ─────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:52px}
+.contact-items{display:flex;flex-direction:column;gap:16px}
+.ci{display:flex;gap:14px;padding:16px;background:var(--glass);border:1px solid var(--brd);border-radius:var(--r);transition:all var(--t)}
+.ci:hover{border-color:var(--a1);box-shadow:0 0 20px rgba(0,229,255,.07)}
+.ci-ico{width:42px;height:42px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(0,229,255,.07)}
+.ci-lbl{font-size:11px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+.ci-val{font-size:14.5px;font-weight:500}
+.ci-val a{color:var(--a1)}
+.cf{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r2);padding:28px}
+.cf-title{font-weight:800;font-size:19px;font-family:'Fraunces',serif;margin-bottom:22px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fg label{font-size:12.5px;font-weight:500;color:var(--tx2)}
+.fi{padding:11px 14px;background:rgba(255,255,255,.035);border:1px solid var(--brd);border-radius:10px;font-size:14px;color:var(--tx);transition:border-color var(--t);width:100%;resize:vertical;outline:none}
+.fi:focus{border-color:var(--a1);background:rgba(0,229,255,.02)}
+.fi::placeholder{color:var(--tx3)}
+.cf-btn{width:100%;padding:13px;background:var(--grad);border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 24px rgba(0,229,255,.2);transition:all var(--t);font-family:'Outfit',sans-serif}
+.cf-btn:hover{box-shadow:0 8px 40px rgba(0,229,255,.38);transform:translateY(-2px)}
+.cf-ok{display:none;text-align:center;padding:16px;color:var(--a1);font-size:14px;font-weight:600;animation:fadeUp .4s ease}
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer{border-top:1px solid var(--brd);padding:32px clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.ft-copy{font-size:13.5px;color:var(--tx2)}.ft-copy span{color:var(--a1)}
+.ft-links{display:flex;gap:18px}.ft-links a{font-size:13px;color:var(--tx2);transition:color var(--t)}.ft-links a:hover{color:var(--tx)}
+
+/* ── CERT MODAL ──────────────────────────────────── */
+#certModal{position:fixed;inset:0;z-index:9800;background:rgba(4,6,14,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px}
+#certModal.on{display:flex}
+.cm-inner{width:100%;max-width:820px;max-height:90vh;background:var(--bg1);border:1px solid var(--brd2);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.6),var(--glow2)}
+.cm-hdr{padding:16px 20px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cm-title{font-size:14.5px;font-weight:700;font-family:'Fraunces',serif}
+.cm-close{width:32px;height:32px;border-radius:8px;background:var(--glass);border:1px solid var(--brd);color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all var(--t)}
+.cm-close:hover{background:rgba(255,78,205,.15);color:var(--a3);border-color:rgba(255,78,205,.3)}
+.cm-body{flex:1;overflow:hidden;position:relative}
+.cm-body iframe,.cm-body img{width:100%;height:520px;border:none;display:block;object-fit:contain;background:#1a1a2e}
+.cm-body .cm-img{height:520px;object-fit:contain;background:#0d0d1a;width:100%}
+
+/* ── ADMIN OVERLAY ───────────────────────────────── */
+#adminOv{position:fixed;inset:0;z-index:9700;background:rgba(3,5,12,.86);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px}
+#adminOv.on{display:flex}
+.adm-modal{width:100%;max-width:920px;max-height:92vh;background:var(--bg1);border:1px solid var(--brd2);border-radius:28px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 50px 130px rgba(0,0,0,.65),var(--glow2)}
+.adm-hdr{padding:20px 26px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.adm-hdr-title{font-family:'Fraunces',serif;font-size:18px;font-weight:900}
+.adm-hdr-title span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.adm-close{width:34px;height:34px;border-radius:9px;background:var(--glass);border:1px solid var(--brd);color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:all var(--t)}
+.adm-close:hover{background:rgba(255,78,205,.15);color:var(--a3);border-color:rgba(255,78,205,.3)}
+
+/* Login */
+.adm-login{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 32px;gap:20px;flex:1}
+.adm-login-ico{width:68px;height:68px;border-radius:18px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:var(--glow1)}
+.adm-login-title{font-family:'Fraunces',serif;font-size:22px;font-weight:900;margin-top:4px}
+.adm-login-form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.adm-inp{padding:12px 15px;background:var(--glass);border:1px solid var(--brd);border-radius:11px;font-size:14px;color:var(--tx);outline:none;transition:border-color var(--t);width:100%}
+.adm-inp:focus{border-color:var(--a1)}
+.adm-login-btn{padding:12px;background:var(--grad);border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--glow1);transition:all var(--t);font-family:'Outfit',sans-serif}
+.adm-login-btn:hover{box-shadow:0 8px 40px rgba(0,229,255,.4);transform:translateY(-2px)}
+.adm-err{font-size:13px;color:var(--a3);text-align:center;display:none}
+
+/* Tabs */
+.adm-tabs{display:flex;border-bottom:1px solid var(--brd);padding:0 26px;flex-shrink:0}
+.adm-tab{padding:13px 18px;font-size:13.5px;font-weight:600;color:var(--tx2);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all var(--t);font-family:'Outfit',sans-serif;display:flex;align-items:center;gap:7px}
+.adm-tab:hover{color:var(--tx)}
+.adm-tab.on{color:var(--a1);border-bottom-color:var(--a1)}
+
+/* Content panes */
+.adm-pane{flex:1;overflow-y:auto;padding:24px 26px;display:none;flex-direction:column;gap:18px}
+.adm-pane.on{display:flex}
+.adm-pane::-webkit-scrollbar{width:4px}
+.adm-pane::-webkit-scrollbar-thumb{background:var(--a2);border-radius:4px}
+
+/* Shared admin UI */
+.adm-sec-title{font-weight:800;font-size:15px;font-family:'Fraunces',serif;color:var(--tx)}
+.adm-add-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:rgba(0,229,255,.07);border:1px dashed rgba(0,229,255,.28);border-radius:11px;color:var(--a1);font-size:13.5px;font-weight:600;cursor:pointer;transition:all var(--t);font-family:'Outfit',sans-serif}
+.adm-add-btn:hover{background:rgba(0,229,255,.14)}
+.adm-list{display:flex;flex-direction:column;gap:9px}
+.adm-item{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--glass);border:1px solid var(--brd);border-radius:12px}
+.adm-item-ico{width:36px;height:36px;border-radius:9px;object-fit:cover;background:var(--glass2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.adm-item-ico img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.adm-item-meta{flex:1;min-width:0}
+.adm-item-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-item-sub{font-size:11.5px;color:var(--tx2);margin-top:1px}
+.adm-item-acts{display:flex;gap:7px;flex-shrink:0}
+.adm-ibtn{padding:5px 13px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid var(--brd);background:var(--glass);color:var(--tx2);cursor:pointer;transition:all var(--t);font-family:'Outfit',sans-serif}
+.adm-ibtn:hover{background:var(--glass2);color:var(--tx)}
+.adm-ibtn.e{border-color:rgba(123,97,255,.3);color:var(--a2)}
+.adm-ibtn.e:hover{background:rgba(123,97,255,.1)}
+.adm-ibtn.d{border-color:rgba(255,78,205,.3);color:var(--a3)}
+.adm-ibtn.d:hover{background:rgba(255,78,205,.1)}
+
+/* Form panel */
+.adm-form{background:var(--glass);border:1px solid var(--brd);border-radius:var(--r);padding:20px;display:none;flex-direction:column;gap:14px}
+.adm-form.on{display:flex}
+.adm-form-title{font-weight:700;font-size:14px;color:var(--a1);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.adm-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-fg{display:flex;flex-direction:column;gap:5px}
+.adm-fg.full{grid-column:1/-1}
+.adm-fg label{font-size:11.5px;color:var(--tx2);font-weight:500}
+.adm-fg input,.adm-fg select,.adm-fg textarea{padding:9px 13px;background:rgba(255,255,255,.035);border:1px solid var(--brd);border-radius:9px;font-size:13.5px;color:var(--tx);outline:none;transition:border-color var(--t);resize:vertical;font-family:'Outfit',sans-serif}
+.adm-fg input:focus,.adm-fg select:focus,.adm-fg textarea:focus{border-color:var(--a1)}
+.adm-fg select option{background:var(--bg1)}
+.adm-file-zone{border:2px dashed rgba(0,229,255,.2);border-radius:11px;padding:20px;text-align:center;cursor:pointer;transition:all var(--t);position:relative}
+.adm-file-zone:hover{border-color:rgba(0,229,255,.45);background:rgba(0,229,255,.03)}
+.adm-file-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2;width:100%;height:100%}
+.adm-file-zone span{display:block;font-size:28px;margin-bottom:7px}
+.adm-file-zone p{font-size:13px;color:var(--tx2)}
+.adm-file-zone p strong{color:var(--a1)}
+.adm-file-preview{display:none;align-items:center;gap:10px;padding:10px 13px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.15);border-radius:9px}
+.adm-file-preview.on{display:flex}
+.adm-file-preview span{flex:1;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-file-rm{padding:4px 10px;border-radius:7px;background:none;border:1px solid rgba(255,78,205,.3);color:var(--a3);font-size:12px;cursor:pointer;transition:all var(--t);font-family:'Outfit',sans-serif}
+.adm-file-rm:hover{background:rgba(255,78,205,.1)}
+.adm-img-preview{max-height:80px;border-radius:8px;object-fit:cover;display:none}
+.adm-img-preview.on{display:block}
+.adm-form-acts{display:flex;gap:9px;flex-wrap:wrap}
+.adm-save-btn{padding:9px 22px;background:var(--grad);border:none;border-radius:9px;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;transition:all var(--t);font-family:'Outfit',sans-serif}
+.adm-save-btn:hover{box-shadow:var(--glow1);transform:translateY(-1px)}
+.adm-cancel-btn{padding:9px 18px;background:var(--glass);border:1px solid var(--brd);border-radius:9px;color:var(--tx2);font-size:13.5px;font-weight:600;cursor:pointer;transition:all var(--t);font-family:'Outfit',sans-serif}
+.adm-cancel-btn:hover{background:var(--glass2);color:var(--tx)}
+
+/* Resume admin */
+.res-adm-current{display:flex;align-items:center;gap:13px;padding:14px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.14);border-radius:11px}
+.res-adm-ico{font-size:26px}
+.res-adm-name{font-size:14px;font-weight:600;flex:1}
+.res-adm-del{padding:6px 13px;border-radius:8px;border:1px solid rgba(255,78,205,.3);background:none;color:var(--a3);font-size:12px;cursor:pointer;transition:all var(--t);font-family:'Outfit',sans-serif}
+.res-adm-del:hover{background:rgba(255,78,205,.1)}
+
+/* ── TOAST ───────────────────────────────────────── */
+#toast{position:fixed;bottom:24px;right:24px;z-index:99999;padding:11px 18px;background:var(--bg1);border:1px solid var(--brd2);border-radius:11px;font-size:13.5px;font-weight:500;box-shadow:0 8px 40px rgba(0,0,0,.5);transform:translateY(50px);opacity:0;transition:all .35s var(--ease);pointer-events:none;max-width:320px}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.ok{border-color:rgba(0,229,255,.3);color:var(--a1)}
+#toast.err{border-color:rgba(255,78,205,.3);color:var(--a3)}
+#toast.warn{border-color:rgba(255,200,0,.3);color:#ffc800}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:920px){.about-grid,.contact-grid,.resume-layout{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.nav-links{display:none;position:fixed;top:var(--nav);left:0;right:0;flex-direction:column;gap:3px;padding:16px;background:rgba(6,9,18,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--brd)}.nav-links.open{display:flex}.hbg{display:flex}.adm-fgrid{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr}.cert-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cert-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ░░ LOADER ░░ -->
+<div id="loader">
+  <div class="ld-ring"></div>
+  <div class="ld-name">Yash Bharti</div>
+</div>
+
+<!-- ░░ NAV ░░ -->
+<nav id="nav">
+  <div class="nav-logo" id="navLogo">YB.</div>
+  <ul class="nav-links" id="navMenu">
+    <li><a data-p="home"         class="on">Home</a></li>
+    <li><a data-p="about"             >About</a></li>
+    <li><a data-p="skills"            >Skills</a></li>
+    <li><a data-p="projects"          >Projects</a></li>
+    <li><a data-p="certificates"      >Certificates</a></li>
+    <li><a data-p="resume"            >Resume</a></li>
+    <li><a data-p="contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hbg" id="hbg" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░ PAGES ░░░░░░░░░░░░░░░░░░░░░░ -->
+
+<!-- HOME -->
+<section id="pg-home" class="page on">
+  <canvas id="c"></canvas>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero">
+    <div class="hero-pill">✦ Open to Internships · Gurgaon, India</div>
+    <h1 class="hero-name"><span class="grad-tx">Yash</span><br>Bharti.</h1>
+    <p class="hero-role"><span id="typed"></span><span id="typed-cursor">|</span></p>
+    <p class="hero-p">Building intelligent systems &amp; immersive web experiences.
+      Passionate about AI, problem-solving, and turning complex ideas into clean, working software.</p>
+    <div class="hero-acts">
+      <button class="btn btn-p" onclick="go('projects')">View Projects →</button>
+      <button class="btn btn-o" onclick="go('resume')">📄 Download Resume</button>
+      <button class="btn btn-o" onclick="go('contact')">Get In Touch</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n" data-cnt="21">0</span><span class="stat-l">Certificates</span></div>
+      <div class="stat"><span class="stat-n" data-cnt="3">0</span><span class="stat-l">Projects Built</span></div>
+      <div class="stat"><span class="stat-n" data-cnt="5">0</span><span class="stat-l">Tech Skills</span></div>
+      <div class="stat"><span class="stat-n" data-cnt="1">0</span><span class="stat-l">Award Won</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Explore</span><div class="scroll-ln"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="pg-about" class="page sec">
+  <div class="wrap">
+    <div class="lbl">About Me</div>
+    <h2 class="h2">Who I <span class="grad-tx">Am</span></h2>
+    <div class="about-grid">
+      <div>
+        <p class="about-body">I'm <strong>Yash Bharti</strong>, a Diploma student in <strong>Artificial Intelligence &amp; Machine Learning</strong> (2024–2027) at DPG Polytechnic, Gurgaon. I'm passionate about building AI‑powered applications and clean web interfaces that solve real problems.</p>
+        <p class="about-body">With 21+ IBM SkillsBuild certifications, hands-on web development projects, and expertise in Python &amp; Flask, I bring a strong mix of academic knowledge and practical skills. I'm a <strong>quick learner</strong>, deeply hardworking, and always ready to take on challenges.</p>
+        <p class="about-body">My goal: land a challenging internship in AI/ML or Web Development where I can contribute meaningfully and grow rapidly.</p>
+        <div class="info-list">
+          <div class="info-item"><div class="info-ico">📞</div><div><div class="info-lbl">Phone</div><div class="info-val">+91 9625017921</div></div></div>
+          <div class="info-item"><div class="info-ico">📍</div><div><div class="info-lbl">Location</div><div class="info-val">Gurugram, Haryana, India</div></div></div>
+          <div class="info-item"><div class="info-ico">🔗</div><div><div class="info-lbl">LinkedIn</div><div class="info-val"><a href="https://www.linkedin.com/in/yash-bharti-354aa4384" target="_blank">yash-bharti-354aa4384</a></div></div></div>
+          <div class="info-item"><div class="info-ico">👨‍👦</div><div><div class="info-lbl">Father's Name</div><div class="info-val">Mr. Neeraj Bharti</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:20px">Education</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-line-col"><div class="tl-dot"></div><div class="tl-vline"></div></div>
+            <div class="tl-card"><div class="tl-yr">2024 – 2027 · Currently Pursuing</div><div class="tl-title">Diploma in AI &amp; Machine Learning</div><div class="tl-sub">DPG Polytechnic, Gurgaon</div></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-line-col"><div class="tl-dot v2"></div></div>
+            <div class="tl-card"><div class="tl-yr">2023 – 2024 · Completed</div><div class="tl-title">Class 10 — CBSE</div><div class="tl-sub">Aakash Public School · 80%</div></div>
+          </div>
+        </div>
+        <div class="award-card"><div class="award-ico">🏆</div><div><div class="award-title">1st Runner Up</div><div class="award-sub">College Debugging Competition</div></div></div>
+        <div style="margin-top:28px"><div class="lbl" style="margin-bottom:12px">Interests</div>
+          <div class="soft-wrap"><span class="soft-pill">🤖 Artificial Intelligence</span><span class="soft-pill">💻 Web Development</span><span class="soft-pill">🧩 Problem Solving</span><span class="soft-pill">📊 Data Science</span><span class="soft-pill">🌐 Tech Innovation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="pg-skills" class="page sec">
+  <div class="wrap">
+    <div class="lbl">Technical Skills</div>
+    <h2 class="h2">My <span class="grad-tx">Toolkit</span></h2>
+    <div class="skills-grid">
+      <div class="sk-card">
+        <div class="sk-ico">🧠</div><div class="sk-title">Programming Languages</div>
+        <div class="sk-rows">
+          <div class="sk-row"><div class="sk-meta"><span>Python</span><span class="sk-pct">85%</span></div><div class="sk-track"><div class="sk-fill" data-p="85"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>C</span><span class="sk-pct">75%</span></div><div class="sk-track"><div class="sk-fill" data-p="75"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>JavaScript</span><span class="sk-pct">80%</span></div><div class="sk-track"><div class="sk-fill" data-p="80"></div></div></div>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-ico">🌐</div><div class="sk-title">Web Technologies</div>
+        <div class="sk-rows">
+          <div class="sk-row"><div class="sk-meta"><span>HTML &amp; CSS</span><span class="sk-pct">88%</span></div><div class="sk-track"><div class="sk-fill v2" data-p="88"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Flask (Python)</span><span class="sk-pct">72%</span></div><div class="sk-track"><div class="sk-fill v2" data-p="72"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>MySQL</span><span class="sk-pct">70%</span></div><div class="sk-track"><div class="sk-fill v2" data-p="70"></div></div></div>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-ico">🤖</div><div class="sk-title">AI &amp; Emerging Tech</div>
+        <div class="sk-rows">
+          <div class="sk-row"><div class="sk-meta"><span>Prompt Engineering</span><span class="sk-pct">82%</span></div><div class="sk-track"><div class="sk-fill v3" data-p="82"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>Machine Learning</span><span class="sk-pct">68%</span></div><div class="sk-track"><div class="sk-fill v3" data-p="68"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>IBM Watson Studio</span><span class="sk-pct">62%</span></div><div class="sk-track"><div class="sk-fill v3" data-p="62"></div></div></div>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-ico">🛠️</div><div class="sk-title">Tools &amp; Office</div>
+        <div class="sk-rows">
+          <div class="sk-row"><div class="sk-meta"><span>MS Excel</span><span class="sk-pct">78%</span></div><div class="sk-track"><div class="sk-fill" data-p="78"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>PowerPoint</span><span class="sk-pct">82%</span></div><div class="sk-track"><div class="sk-fill" data-p="82"></div></div></div>
+          <div class="sk-row"><div class="sk-meta"><span>MS Word</span><span class="sk-pct">85%</span></div><div class="sk-track"><div class="sk-fill" data-p="85"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="lbl">Soft Skills &amp; Strengths</div>
+    <div class="soft-wrap">
+      <span class="soft-pill">💬 Communication</span><span class="soft-pill">🤝 Teamwork</span><span class="soft-pill">👑 Leadership</span>
+      <span class="soft-pill">🔍 Critical Thinking</span><span class="soft-pill">⚡ Problem Solving</span><span class="soft-pill">📚 Quick Learner</span>
+      <span class="soft-pill">💪 Hardworking</span><span class="soft-pill">🔄 Adaptive</span><span class="soft-pill">😊 Positive Attitude</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="pg-projects" class="page sec">
+  <div class="wrap">
+    <div class="lbl">Projects</div>
+    <h2 class="h2">Things I've <span class="grad-tx">Built</span></h2>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="pg-certificates" class="page sec">
+  <div class="wrap">
+    <div class="lbl">Certifications</div>
+    <h2 class="h2" style="margin-bottom:18px">My <span class="grad2-tx">Credentials</span></h2>
+    <p class="cert-desc">A curated collection of certifications in AI, Machine Learning, Cloud Technology, and Professional Skills, showcasing my continuous learning journey and hands-on technical growth.</p>
+    <div class="cert-toolbar">
+      <div class="cert-search"><span>🔍</span><input type="text" id="certQ" placeholder="Search certificates…" oninput="renderCerts()"></div>
+      <span class="cert-badge" id="certCnt">21 Certificates</span>
+    </div>
+    <div class="cert-tabs">
+      <button class="ctab on" data-f="all"   onclick="setCF(this,'all')">All</button>
+      <button class="ctab"    data-f="ai"    onclick="setCF(this,'ai')">🧠 AI, Data &amp; ML</button>
+      <button class="ctab"    data-f="cloud" onclick="setCF(this,'cloud')">☁️ Cloud, Web &amp; Tech</button>
+      <button class="ctab"    data-f="pro"   onclick="setCF(this,'pro')">💼 Professional Skills</button>
+    </div>
+    <div id="certContainer"></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="pg-resume" class="page sec">
+  <div class="wrap">
+    <div class="lbl">Resume</div>
+    <h2 class="h2">My <span class="grad-tx">Resume</span></h2>
+    <div class="resume-layout">
+      <div>
+        <div class="res-card">
+          <div class="res-ico">📄</div>
+          <div class="res-title">Yash Bharti — Resume</div>
+          <div class="res-sub">AI &amp; ML Student · Web Developer<br>Updated 2025 · PDF Format</div>
+          <button class="res-dl-btn" id="resDlBtn" onclick="dlResume()">⬇ Download PDF</button>
+        </div>
+        <div class="res-tip">💡 <strong>Admin Tip:</strong> Upload a new resume anytime via the hidden Admin Panel. Press <code style="color:var(--a1)">A</code> three times or click the <strong>YB.</strong> logo 5× to access it.</div>
+      </div>
+      <div class="res-viewer" id="resViewer">
+        <div class="res-ph" id="resPh"><span>📋</span><p>Preview will appear here once a resume is loaded.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="pg-contact" class="page sec">
+  <div class="wrap">
+    <div class="lbl">Get In Touch</div>
+    <h2 class="h2">Let's <span class="grad-tx">Connect</span></h2>
+    <div class="contact-grid">
+      <div class="contact-items">
+        <p style="font-size:16px;color:var(--tx2);line-height:1.8;margin-bottom:8px">I'm open to internships, collaborations &amp; interesting projects. Reach out — I respond fast!</p>
+        <div class="ci"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val">+91 9625017921</div></div></div>
+        <div class="ci"><div class="ci-ico">📍</div><div><div class="ci-lbl">Location</div><div class="ci-val">Gurugram, Haryana, India</div></div></div>
+        <div class="ci"><div class="ci-ico">🔗</div><div><div class="ci-lbl">LinkedIn</div><div class="ci-val"><a href="https://www.linkedin.com/in/yash-bharti-354aa4384" target="_blank">yash-bharti-354aa4384</a></div></div></div>
+        <div class="ci"><div class="ci-ico">🎓</div><div><div class="ci-lbl">Status</div><div class="ci-val" style="color:var(--a1)">● Available for Internships</div></div></div>
+      </div>
+      <div class="cf">
+        <div class="cf-title">Send a Message</div>
+        <div class="fg"><label>Your Name</label><input type="text" class="fi" id="cN" placeholder="John Doe"></div>
+        <div class="fg"><label>Email</label><input type="email" class="fi" id="cE" placeholder="john@company.com"></div>
+        <div class="fg"><label>Subject</label><input type="text" class="fi" id="cS" placeholder="Internship Opportunity"></div>
+        <div class="fg"><label>Message</label><textarea class="fi" id="cM" rows="5" placeholder="Hi Yash, I'd like to…"></textarea></div>
+        <button class="cf-btn" onclick="sendMsg()">🚀 Send Message</button>
+        <div class="cf-ok" id="cfOk">✅ Message received! I'll reply soon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-copy">© 2025 <span>Yash Bharti</span>. Crafted with ❤️ &amp; ☕</div>
+  <div class="ft-links"><a onclick="go('about')">About</a><a onclick="go('projects')">Projects</a><a href="https://www.linkedin.com/in/yash-bharti-354aa4384" target="_blank">LinkedIn</a></div>
+</footer>
+
+<!-- ░░ CERT VIEWER MODAL ░░ -->
+<div id="certModal">
+  <div class="cm-inner">
+    <div class="cm-hdr"><div class="cm-title" id="cmTitle">Certificate</div><button class="cm-close" onclick="closeCM()">✕</button></div>
+    <div class="cm-body" id="cmBody"></div>
+  </div>
+</div>
+
+<!-- ░░ ADMIN OVERLAY ░░ -->
+<div id="adminOv">
+  <div class="adm-modal">
+    <div class="adm-hdr">
+      <div class="adm-hdr-title">🔐 <span>Portfolio Admin</span></div>
+      <button class="adm-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="adm-login" id="admLogin">
+      <div class="adm-login-ico">⚙️</div>
+      <div class="adm-login-title">Admin Dashboard</div>
+      <div class="adm-login-form">
+        <input type="text"     class="adm-inp" id="admU" placeholder="Username" autocomplete="off">
+        <input type="password" class="adm-inp" id="admP" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="adm-login-btn" onclick="doLogin()">Login →</button>
+        <div class="adm-err" id="admErr">⚠ Invalid credentials.</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="admDash" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+      <div class="adm-tabs">
+        <button class="adm-tab on" onclick="admTab('certs',this)">📜 Certificates</button>
+        <button class="adm-tab"    onclick="admTab('projs',this)">🚀 Projects</button>
+        <button class="adm-tab"    onclick="admTab('res',this)">📄 Resume</button>
+      </div>
+
+      <!-- CERTS PANE -->
+      <div class="adm-pane on" id="pCerts">
+        <div class="adm-sec-title">Certificate Manager</div>
+        <button class="adm-add-btn" onclick="admCertNew()">＋ Add Certificate</button>
+        <div class="adm-form" id="certForm">
+          <div class="adm-form-title" id="certFormLbl">NEW CERTIFICATE</div>
+          <div class="adm-fgrid">
+            <div class="adm-fg"><label>Title *</label><input id="cfTitle" placeholder="Certificate title…"></div>
+            <div class="adm-fg"><label>Organization *</label><input id="cfOrg" placeholder="IBM SkillsBuild…"></div>
+            <div class="adm-fg"><label>Date</label><input id="cfDate" placeholder="Sep 2025"></div>
+            <div class="adm-fg"><label>Category</label>
+              <select id="cfCat"><option value="ai">AI, Data &amp; ML</option><option value="cloud">Cloud, Web &amp; Tech</option><option value="pro">Professional Skills</option></select>
+            </div>
+            <div class="adm-fg full">
+              <label>Upload Certificate (PDF or Image)</label>
+              <div class="adm-file-zone" id="cfZone">
+                <input type="file" id="cfFile" accept=".pdf,image/*" onchange="previewCertFile(this)">
+                <span>📎</span><p><strong>Click to upload</strong> or drag &amp; drop · PDF or Image</p>
+              </div>
+              <div class="adm-file-preview" id="cfPreview">
+                <span>📄</span><span id="cfFileName">file.pdf</span>
+                <button class="adm-file-rm" onclick="clearCertFile()">✕</button>
+              </div>
+              <img id="cfImgPrev" class="adm-img-preview" src="" alt="preview">
+            </div>
+          </div>
+          <div class="adm-form-acts">
+            <button class="adm-save-btn" onclick="saveCert()">Save Certificate</button>
+            <button class="adm-cancel-btn" onclick="admCertCancel()">Cancel</button>
+          </div>
+        </div>
+        <div class="adm-list" id="admCertList"></div>
+      </div>
+
+      <!-- PROJS PANE -->
+      <div class="adm-pane" id="pProjs">
+        <div class="adm-sec-title">Project Manager</div>
+        <button class="adm-add-btn" onclick="admProjNew()">＋ Add Project</button>
+        <div class="adm-form" id="projForm">
+          <div class="adm-form-title" id="projFormLbl">NEW PROJECT</div>
+          <div class="adm-fgrid">
+            <div class="adm-fg"><label>Title *</label><input id="pfTitle" placeholder="Project name…"></div>
+            <div class="adm-fg"><label>Type</label><input id="pfType" placeholder="Web App, AI Project…"></div>
+            <div class="adm-fg full"><label>Description</label><textarea id="pfDesc" rows="3" placeholder="Brief project description…"></textarea></div>
+            <div class="adm-fg"><label>Tech Stack (comma separated)</label><input id="pfStack" placeholder="Flask, MySQL, Python…"></div>
+            <div class="adm-fg"><label>Emoji Icon</label><input id="pfIcon" placeholder="🌐" maxlength="4"></div>
+            <div class="adm-fg"><label>GitHub URL</label><input id="pfGit" placeholder="https://github.com/…"></div>
+            <div class="adm-fg"><label>Live URL</label><input id="pfLive" placeholder="https://…"></div>
+            <div class="adm-fg full">
+              <label>Project Image (optional)</label>
+              <div class="adm-file-zone" id="pfZone">
+                <input type="file" id="pfFile" accept="image/*" onchange="previewProjImg(this)">
+                <span>🖼️</span><p><strong>Click to upload</strong> project screenshot or banner</p>
+              </div>
+              <div class="adm-file-preview" id="pfPreview">
+                <span>🖼️</span><span id="pfFileName">image.png</span>
+                <button class="adm-file-rm" onclick="clearProjImg()">✕</button>
+              </div>
+              <img id="pfImgPrev" class="adm-img-preview" style="max-width:100%;margin-top:8px" src="" alt="">
+            </div>
+          </div>
+          <div class="adm-form-acts">
+            <button class="adm-save-btn" onclick="saveProj()">Save Project</button>
+            <button class="adm-cancel-btn" onclick="admProjCancel()">Cancel</button>
+          </div>
+        </div>
+        <div class="adm-list" id="admProjList"></div>
+      </div>
+
+      <!-- RESUME PANE -->
+      <div class="adm-pane" id="pRes">
+        <div class="adm-sec-title">Resume Manager</div>
+        <div id="resAdmCurrent" style="display:none">
+          <div class="res-adm-current">
+            <div class="res-adm-ico">📄</div>
+            <div class="res-adm-name" id="resAdmName">Yash_Bharti_Resume.pdf</div>
+            <button class="res-adm-del" onclick="delResume()">✕ Remove</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--tx2);margin:10px 0 4px">Upload a new file below to <strong>replace</strong> the current resume.</p>
+        </div>
+        <div class="adm-file-zone" id="resZone" style="margin-top:14px">
+          <input type="file" id="resFile" accept=".pdf" onchange="uploadResume(this)">
+          <span>📤</span><p><strong>Click to upload resume</strong> · PDF only · Max 15MB</p>
+        </div>
+        <div class="adm-file-preview" id="resPreview">
+          <span>📄</span><span id="resFileName">resume.pdf</span>
+          <button class="adm-file-rm" onclick="clearResFile()">✕</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--tx2);line-height:1.65;margin-top:8px">The uploaded resume will automatically update the <strong>Resume page</strong> and the <strong>Download button</strong>. All data is stored in browser localStorage.</p>
+      </div>
+    </div><!-- /admDash -->
+  </div>
+</div>
+
+<!-- ░░ TOAST ░░ -->
+<div id="toast"></div>
+
+<!-- ░░ DATA ASSETS (certs + resume base64) ░░ -->
+<script src="assets.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DEFAULT DATA
+═══════════════════════════════════════════════════════ */
+const DEFAULT_CERTS = [
+  // ── AI, Data & ML
+  {id:'c_main',  title:'Artificial Intelligence in Practice',          org:'IBM SkillsBuild', date:'06 Sep 2025', cat:'ai',    file:'ai-in-practice.pdf'},
+  {id:'c_eth',   title:'AI Ethics',                                    org:'IBM SkillsBuild', date:'06 Sep 2025', cat:'ai',    file:'ai-ethics.pdf'},
+  {id:'c_wat',   title:'Run AI Models with IBM Watson Studio',         org:'IBM SkillsBuild', date:'27 Aug 2025', cat:'ai',    file:'watson-studio.pdf'},
+  {id:'c_ext',   title:'AI Can Extend Human Expertise',                org:'IBM SkillsBuild — AI in Practice', date:'06 Sep 2025', cat:'ai', file:'ai-extend-human.pdf'},
+  {id:'c_gam',   title:'AI Can Play Games',                            org:'IBM SkillsBuild — AI in Practice', date:'06 Sep 2025', cat:'ai', file:'ai-play-games.pdf'},
+  {id:'c_sol',   title:'AI Can Solve Problems',                        org:'IBM SkillsBuild — AI in Practice', date:'06 Sep 2025', cat:'ai', file:'ai-solve-problems.pdf'},
+  {id:'c_hlp',   title:'AI Can Help You Do Things',                    org:'IBM SkillsBuild — AI in Practice', date:'06 Sep 2025', cat:'ai', file:'ai-help-you.pdf'},
+  {id:'c_com',   title:'AI Can Communicate',                           org:'IBM SkillsBuild — AI in Practice', date:'06 Sep 2025', cat:'ai', file:'ai-communicate.pdf'},
+  {id:'c_iap',   title:'Introduction to AI in Practice',               org:'IBM SkillsBuild', date:'06 Sep 2025', cat:'ai',    file:'ai-intro-practice.pdf'},
+  {id:'c_wai',   title:'What Is Artificial Intelligence?',             org:'IBM SkillsBuild', date:'24 Jun 2025', cat:'ai',    file:'what-is-ai.pdf'},
+  {id:'c_jrg',   title:'Learn the AI Jargon',                          org:'IBM SkillsBuild — What Is AI?',    date:'24 Jun 2025', cat:'ai', file:'ai-jargon.pdf'},
+  {id:'c_oth',   title:'Other Technologies Help AI',                   org:'IBM SkillsBuild — What Is AI?',    date:'24 Jun 2025', cat:'ai', file:'ai-other-tech.pdf'},
+  {id:'c_ch',    title:'Computers Help Humans',                        org:'IBM SkillsBuild — What Is AI?',    date:'24 Jun 2025', cat:'ai', file:'computers-humans.pdf'},
+  {id:'c_thk',   title:'Can a Computer Really Think?',                 org:'IBM SkillsBuild — What Is AI?',    date:'24 Jun 2025', cat:'ai', file:'can-computer-think.pdf'},
+  {id:'c_wii',   title:'Introduction — What Is AI?',                   org:'IBM SkillsBuild', date:'24 Jun 2025', cat:'ai',    file:'what-is-ai-intro.pdf'},
+  {id:'c_py',    title:'Python Basics',                                org:'Struvally', date:'2024', cat:'ai', file:''},
+  // ── Cloud, Web & Tech
+  {id:'c_exp',   title:'Exploring Data',                               org:'IBM SkillsBuild / Adobe LM', date:'19 Jun 2025', cat:'cloud', file:'exploring-data.pdf'},
+  {id:'c_sbp',   title:'IBM SkillsBuild Learning Path Completion',     org:'IBM SkillsBuild', date:'19 Jun 2025', cat:'cloud', file:'skillsbuild-path.pdf'},
+  {id:'c_web',   title:'Web Development Basics',                       org:'Self-Paced Course', date:'2024', cat:'cloud', file:''},
+  // ── Professional Skills
+  {id:'c_fut',   title:'Your Future in AI: The Job Landscape',         org:'IBM SkillsBuild', date:'27 Aug 2025', cat:'pro',   file:'future-in-ai.pdf'},
+  {id:'c_car',   title:'Careers in Artificial Intelligence',           org:'IBM SkillsBuild — What Is AI?', date:'24 Jun 2025', cat:'pro', file:'careers-in-ai.pdf'},
+];
+
+const DEFAULT_PROJECTS = [
+  {id:'p1',title:'Online Bookstore Web App',type:'Full-Stack Web Application',desc:'A complete online bookstore with user authentication, admin dashboard, profile management, and book browsing. Built as a group project with a Python Flask backend.',stack:['Flask','MySQL','HTML','CSS','JavaScript'],icon:'📚',git:'',live:'',img:''},
+  {id:'p2',title:'Face Recognition Attendance',type:'AI / Computer Vision',desc:'Smart attendance system using facial recognition to automate check-ins, with real-time admin dashboard for monitoring and generating reports.',stack:['Python','OpenCV','Flask','Face Recognition'],icon:'🔍',git:'',live:'',img:''},
+  {id:'p3',title:'Prediction Arena',type:'AI-Powered Games Platform',desc:'Interactive games platform featuring variable-difficulty Tic Tac Toe powered by the Minimax algorithm for an unbeatable AI opponent mode.',stack:['Python','JavaScript','AI/Minimax','HTML','CSS'],icon:'🎮',git:'',live:'',img:''},
+];
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════ */
+const S = {
+  page:'home', certFilter:'all', auth:false,
+  editCertId:null, editProjId:null,
+  newCertFileData:null, newCertFileName:null, newCertFileType:null,
+  newProjImgData:null, newProjImgName:null,
+  newResFileData:null, newResFileName:null,
+  logoClicks:0, logoTimer:null, keyBuf:[],
+  certs:[], projects:[], resumeData:null, resumeName:null,
+};
+
+/* ═══════════════════════════════════════════════════════
+   STORAGE
+═══════════════════════════════════════════════════════ */
+const LS_C='yb2_certs', LS_P='yb2_projs', LS_RD='yb2_res_data', LS_RN='yb2_res_name';
+
+function saveAll(){
+  try{
+    localStorage.setItem(LS_C, JSON.stringify(S.certs));
+    localStorage.setItem(LS_P, JSON.stringify(S.projects));
+    if(S.resumeData){ localStorage.setItem(LS_RD, S.resumeData); localStorage.setItem(LS_RN, S.resumeName||'resume.pdf'); }
+  }catch(e){ toast('Storage limit reached — try removing large items.','warn'); }
+}
+
+function loadAll(){
+  try{
+    const c=localStorage.getItem(LS_C), p=localStorage.getItem(LS_P);
+    S.certs    = c ? JSON.parse(c) : JSON.parse(JSON.stringify(DEFAULT_CERTS));
+    S.projects = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+    S.resumeData = localStorage.getItem(LS_RD)||null;
+    S.resumeName = localStorage.getItem(LS_RN)||null;
+  }catch(e){
+    S.certs=JSON.parse(JSON.stringify(DEFAULT_CERTS));
+    S.projects=JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAV / ROUTING
+═══════════════════════════════════════════════════════ */
+function go(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.nav-links a').forEach(el=>el.classList.remove('on'));
+  const pg=document.getElementById('pg-'+p);
+  if(pg) pg.classList.add('on');
+  const lnk=document.querySelector(`[data-p="${p}"]`);
+  if(lnk) lnk.classList.add('on');
+  S.page=p; window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navMenu').classList.remove('open');
+  if(p==='skills') animBars();
+  if(p==='projects') renderProjs();
+  if(p==='certificates') renderCerts();
+  if(p==='resume') renderResume();
+  if(p==='home') runCounters();
+}
+function toggleNav(){ document.getElementById('navMenu').classList.toggle('open'); }
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',e=>{ e.preventDefault(); go(a.dataset.p); });
+});
+
+/* ═══════════════════════════════════════════════════════
+   HERO CANVAS
+═══════════════════════════════════════════════════════ */
+(function(){
+  const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+  let W,H,pts=[];
+  const resize=()=>{ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; };
+  resize(); window.addEventListener('resize',resize);
+  class Pt{
+    constructor(){ this.r(); }
+    r(){ this.x=Math.random()*W; this.y=Math.random()*H; this.vx=(Math.random()-.5)*.35; this.vy=(Math.random()-.5)*.35; this.a=Math.random()*.5+.1; this.col=Math.random()>.55?'0,229,255':'123,97,255'; }
+    u(){ this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>W||this.y<0||this.y>H) this.r(); }
+    d(){ ctx.beginPath(); ctx.arc(this.x,this.y,Math.random()*.8+.5,0,Math.PI*2); ctx.fillStyle=`rgba(${this.col},${this.a})`; ctx.fill(); }
+  }
+  const N=Math.min(70,Math.floor(window.innerWidth*window.innerHeight/14000));
+  for(let i=0;i<N;i++) pts.push(new Pt());
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<90){ ctx.beginPath(); ctx.strokeStyle=`rgba(0,229,255,${.055*(1-d/90)})`; ctx.lineWidth=.5; ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke(); }
+      }
+    }
+    pts.forEach(p=>{ p.u(); p.d(); }); requestAnimationFrame(loop);
+  })();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   TYPING EFFECT
+═══════════════════════════════════════════════════════ */
+(function(){
+  const el=document.getElementById('typed');
+  const words=['AI Developer','Web Developer','Creative Thinker','Problem Solver','ML Enthusiast'];
+  let wi=0,ci=0,del=false;
+  function tick(){
+    const w=words[wi];
+    if(!del){ el.textContent=w.slice(0,++ci); if(ci===w.length){ del=true; setTimeout(tick,1800); return; } }
+    else{ el.textContent=w.slice(0,--ci); if(ci===0){ del=false; wi=(wi+1)%words.length; } }
+    setTimeout(tick,del?55:105);
+  }
+  tick();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   COUNTERS
+═══════════════════════════════════════════════════════ */
+function runCounters(){
+  document.querySelectorAll('[data-cnt]').forEach(el=>{
+    const t=+el.dataset.cnt; let c=0;
+    const s=setInterval(()=>{ c=Math.min(c+Math.ceil(t/36),t); el.textContent=c; if(c>=t) clearInterval(s); },40);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   SKILL BARS
+═══════════════════════════════════════════════════════ */
+function animBars(){
+  setTimeout(()=>document.querySelectorAll('.sk-fill').forEach(b=>b.style.width=b.dataset.p+'%'),120);
+}
+
+/* ═══════════════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════════════ */
+function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''; }
+function uid(){ return 'id_'+Date.now()+'_'+Math.random().toString(36).slice(2,7); }
+function getCertAsset(fname){ if(typeof ASSET_CERTS==='undefined') return null; const key=fname.split('/').pop(); return ASSET_CERTS[key]||null; }
+function getResumeAsset(){ return (typeof ASSET_RESUME!=='undefined')?ASSET_RESUME:null; }
+
+let toastT;
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='show '+type;
+  clearTimeout(toastT); toastT=setTimeout(()=>el.className='',3200);
+}
+
+/* ═══════════════════════════════════════════════════════
+   PROJECTS RENDER
+═══════════════════════════════════════════════════════ */
+function renderProjs(){
+  const g=document.getElementById('projGrid'); if(!g) return;
+  if(!S.projects.length){ g.innerHTML='<p style="color:var(--tx2)">No projects yet. Add via Admin panel.</p>'; return; }
+  g.innerHTML=S.projects.map(p=>`
+    <div class="proj-card">
+      <div class="proj-img">
+        ${p.img?`<img src="${esc(p.img)}" alt="${esc(p.title)}">`:`<div class="proj-emoji">${p.icon||'🔬'}</div>`}
+      </div>
+      <div class="proj-body">
+        <div class="proj-type">${esc(p.type||'Project')}</div>
+        <h3 class="proj-title">${esc(p.title)}</h3>
+        <p class="proj-desc">${esc(p.desc)}</p>
+        <div class="proj-stack">${(p.stack||[]).map(t=>`<span class="st-tag">${esc(t)}</span>`).join('')}</div>
+        <div class="proj-links">
+          ${p.git?`<a href="${esc(p.git)}" target="_blank" class="btn btn-s">⌥ GitHub</a>`:''}
+          ${p.live?`<a href="${esc(p.live)}" target="_blank" class="btn btn-p">↗ Live</a>`:''}
+          ${!p.git&&!p.live?`<span class="btn btn-s" style="opacity:.55;cursor:default">🔒 Private</span>`:''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   CERTIFICATES RENDER
+═══════════════════════════════════════════════════════ */
+const CAT={
+  ai:   {label:'AI, Data & Machine Learning',cls:'ai',  ico:'🧠'},
+  cloud:{label:'Cloud, Web & Technology',    cls:'cloud',ico:'☁️'},
+  pro:  {label:'Professional Skills & Career',cls:'pro',ico:'💼'},
+};
+let certFilter='all';
+function setCF(btn,f){ document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('on')); btn.classList.add('on'); certFilter=f; renderCerts(); }
+function renderCerts(){
+  const q=(document.getElementById('certQ')?.value||'').toLowerCase();
+  let list=[...S.certs];
+  if(certFilter!=='all') list=list.filter(c=>c.cat===certFilter);
+  if(q) list=list.filter(c=>(c.title+c.org+c.date).toLowerCase().includes(q));
+  document.getElementById('certCnt').textContent=`${list.length} Certificate${list.length!==1?'s':''}`;
+  const con=document.getElementById('certContainer'); if(!con) return;
+  if(!list.length){ con.innerHTML='<div class="no-certs">🔎 No certificates match your search.</div>'; return; }
+  const groups={};
+  list.forEach(c=>{ (groups[c.cat]=groups[c.cat]||[]).push(c); });
+  const order=['ai','cloud','pro'];
+  con.innerHTML=order.filter(k=>groups[k]?.length).map(k=>`
+    <div class="cat-section">
+      <div class="cat-head">
+        <div class="cat-ico ${CAT[k].cls}">${CAT[k].ico}</div>
+        ${CAT[k].label}
+        <span style="margin-left:auto;font-size:12px;color:var(--tx2);font-family:'JetBrains Mono',monospace">${groups[k].length}</span>
+      </div>
+      <div class="cert-grid">${groups[k].map(c=>certCardHTML(c)).join('')}</div>
+    </div>`).join('');
+}
+
+function certCardHTML(c){
+  const cat=CAT[c.cat]||CAT.ai;
+  const hasFile=!!(c.fileData||c.file);
+  const isImg=c.fileType&&c.fileType.startsWith('image/');
+  return `
+  <div class="cert-card">
+    ${isImg&&c.fileData?`<img class="cert-img-thumb" src="${esc(c.fileData)}" alt="${esc(c.title)}">`:''}
+    <div class="cert-row1">
+      <div class="cert-thumb ${cat.cls}">${cat.ico}</div>
+      <div class="cert-title">${esc(c.title)}</div>
+    </div>
+    <div class="cert-org">${esc(c.org)}</div>
+    <div class="cert-date">${esc(c.date)}</div>
+    <div class="cert-btns">
+      <button class="cert-btn prim" onclick="viewCert('${c.id}')" ${!hasFile?'disabled':''}>👁 View</button>
+      <button class="cert-btn" onclick="dlCert('${c.id}')" ${!hasFile?'disabled':''}>⬇ Download</button>
+    </div>
+  </div>`;
+}
+
+function getCertSrc(c){
+  if(c.fileData) return c.fileData;
+  if(c.file){
+    const a=getCertAsset(c.file)||getCertAsset('assets/certs/'+c.file);
+    return a||null;
+  }
+  return null;
+}
+function viewCert(id){
+  const c=S.certs.find(x=>x.id===id); if(!c) return;
+  const src=getCertSrc(c);
+  if(!src){ toast('PDF not available — upload via Admin.','warn'); return; }
+  document.getElementById('cmTitle').textContent=c.title;
+  const body=document.getElementById('cmBody'); body.innerHTML='';
+  if(c.fileType&&c.fileType.startsWith('image/')){
+    const img=document.createElement('img'); img.src=src; img.className='cm-img'; body.appendChild(img);
+  } else {
+    const ifr=document.createElement('iframe'); ifr.src=src; body.appendChild(ifr);
+  }
+  document.getElementById('certModal').classList.add('on');
+}
+function closeCM(){ document.getElementById('certModal').classList.remove('on'); document.getElementById('cmBody').innerHTML=''; }
+function dlCert(id){
+  const c=S.certs.find(x=>x.id===id); if(!c) return;
+  const src=getCertSrc(c);
+  if(!src){ toast('File not available.','warn'); return; }
+  const a=document.createElement('a'); a.href=src;
+  a.download=(c.fileType&&c.fileType.startsWith('image/'))?c.title.replace(/\W/g,'_')+'.png':c.title.replace(/\W/g,'_')+'.pdf';
+  a.click();
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESUME PAGE
+═══════════════════════════════════════════════════════ */
+function renderResume(){
+  const viewer=document.getElementById('resViewer'), ph=document.getElementById('resPh');
+  const src=S.resumeData||getResumeAsset()||null;
+  const old=viewer.querySelector('iframe'); if(old) old.remove();
+  if(src){
+    if(ph) ph.style.display='none';
+    const ifr=document.createElement('iframe'); ifr.src=src; viewer.appendChild(ifr);
+  } else {
+    if(ph) ph.style.display='flex';
+  }
+}
+function dlResume(){
+  const src=S.resumeData||getResumeAsset()||null;
+  if(!src){ toast('No resume uploaded yet.','warn'); return; }
+  const a=document.createElement('a'); a.href=src; a.download=S.resumeName||'Yash_Bharti_Resume.pdf'; a.click();
+}
+
+/* ═══════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════ */
+function sendMsg(){
+  const n=document.getElementById('cN')?.value.trim();
+  const e=document.getElementById('cE')?.value.trim();
+  const m=document.getElementById('cM')?.value.trim();
+  if(!n||!e||!m){ toast('Please fill all required fields.','warn'); return; }
+  document.getElementById('cfOk').style.display='block';
+  toast('Message sent! 🎉','ok');
+  setTimeout(()=>{ ['cN','cE','cS','cM'].forEach(i=>{ const el=document.getElementById(i); if(el) el.value=''; }); document.getElementById('cfOk').style.display='none'; },3500);
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN TRIGGER
+═══════════════════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key.toLowerCase()==='a'){
+    S.keyBuf.push(Date.now()); S.keyBuf=S.keyBuf.filter(t=>Date.now()-t<1800);
+    if(S.keyBuf.length>=3){ S.keyBuf=[]; openAdmin(); }
+  }
+});
+document.getElementById('navLogo').addEventListener('click',()=>{
+  S.logoClicks++; clearTimeout(S.logoTimer);
+  S.logoTimer=setTimeout(()=>S.logoClicks=0,2500);
+  if(S.logoClicks>=5){ S.logoClicks=0; openAdmin(); }
+  else if(S.logoClicks===1) go('home');
+});
+document.getElementById('adminOv').addEventListener('click',e=>{ if(e.target===document.getElementById('adminOv')) closeAdmin(); });
+document.getElementById('certModal').addEventListener('click',e=>{ if(e.target===document.getElementById('certModal')) closeCM(); });
+
+function openAdmin(){
+  document.getElementById('adminOv').classList.add('on');
+  if(S.auth) showDash(); else showLogin();
+}
+function closeAdmin(){ document.getElementById('adminOv').classList.remove('on'); }
+function showLogin(){
+  document.getElementById('admLogin').style.display='flex';
+  document.getElementById('admDash').style.display='none';
+  document.getElementById('admErr').style.display='none';
+  document.getElementById('admU').value=''; document.getElementById('admP').value='';
+}
+function showDash(){
+  document.getElementById('admLogin').style.display='none';
+  document.getElementById('admDash').style.display='flex';
+  renderAdmCerts(); renderAdmProjs(); renderAdmRes();
+}
+function doLogin(){
+  if(document.getElementById('admU').value.trim()==='admin'&&document.getElementById('admP').value==='1234'){
+    S.auth=true; showDash(); toast('Welcome, Admin! 👋','ok');
+  } else {
+    document.getElementById('admErr').style.display='block';
+    document.getElementById('admP').value='';
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN TABS
+═══════════════════════════════════════════════════════ */
+function admTab(key,btn){
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('on')); btn.classList.add('on');
+  document.querySelectorAll('.adm-pane').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p'+key.charAt(0).toUpperCase()+key.slice(1)).classList.add('on');
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN — CERTIFICATES
+═══════════════════════════════════════════════════════ */
+function renderAdmCerts(){
+  const l=document.getElementById('admCertList'); if(!l) return;
+  l.innerHTML=S.certs.map(c=>`
+    <div class="adm-item">
+      <div class="adm-item-ico">${CAT[c.cat]?.ico||'📜'}</div>
+      <div class="adm-item-meta">
+        <div class="adm-item-title">${esc(c.title)}</div>
+        <div class="adm-item-sub">${esc(c.org)} · ${esc(c.date)} · ${CAT[c.cat]?.label||c.cat}</div>
+      </div>
+      <div class="adm-item-acts">
+        <button class="adm-ibtn e" onclick="editCert('${c.id}')">✏ Edit</button>
+        <button class="adm-ibtn d" onclick="delCert('${c.id}')">✕ Del</button>
+      </div>
+    </div>`).join('');
+}
+function admCertNew(){ S.editCertId=null; resetCertForm(); document.getElementById('certFormLbl').textContent='NEW CERTIFICATE'; document.getElementById('certForm').classList.add('on'); }
+function admCertCancel(){ document.getElementById('certForm').classList.remove('on'); S.editCertId=null; resetCertForm(); }
+function resetCertForm(){
+  ['cfTitle','cfOrg','cfDate'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('cfCat').value='ai';
+  clearCertFile(); S.newCertFileData=null; S.newCertFileName=null; S.newCertFileType=null;
+}
+function clearCertFile(){
+  document.getElementById('cfFile').value='';
+  document.getElementById('cfPreview').classList.remove('on');
+  document.getElementById('cfImgPrev').classList.remove('on');
+  document.getElementById('cfImgPrev').src='';
+  S.newCertFileData=null; S.newCertFileName=null; S.newCertFileType=null;
+}
+function previewCertFile(inp){
+  const f=inp.files[0]; if(!f) return;
+  if(f.size>12*1024*1024){ toast('File too large (max 12MB).','err'); clearCertFile(); return; }
+  S.newCertFileName=f.name; S.newCertFileType=f.type;
+  document.getElementById('cfFileName').textContent=f.name;
+  document.getElementById('cfPreview').classList.add('on');
+  const reader=new FileReader();
+  reader.onload=e=>{ S.newCertFileData=e.target.result; if(f.type.startsWith('image/')){ const img=document.getElementById('cfImgPrev'); img.src=e.target.result; img.classList.add('on'); } };
+  reader.readAsDataURL(f);
+}
+function editCert(id){
+  const c=S.certs.find(x=>x.id===id); if(!c) return;
+  S.editCertId=id;
+  document.getElementById('cfTitle').value=c.title;
+  document.getElementById('cfOrg').value=c.org;
+  document.getElementById('cfDate').value=c.date;
+  document.getElementById('cfCat').value=c.cat;
+  document.getElementById('certFormLbl').textContent='EDIT CERTIFICATE';
+  document.getElementById('certForm').classList.add('on');
+}
+function saveCert(){
+  const title=document.getElementById('cfTitle').value.trim();
+  const org=document.getElementById('cfOrg').value.trim();
+  if(!title||!org){ toast('Title and organization required.','err'); return; }
+  const entry={ title, org, date:document.getElementById('cfDate').value.trim(), cat:document.getElementById('cfCat').value };
+  if(S.newCertFileData){ entry.fileData=S.newCertFileData; entry.fileType=S.newCertFileType; entry.fileName=S.newCertFileName; }
+  if(S.editCertId){
+    const idx=S.certs.findIndex(c=>c.id===S.editCertId);
+    if(idx>-1){ S.certs[idx]={...S.certs[idx],...entry}; }
+    toast('Certificate updated!','ok');
+  } else {
+    S.certs.unshift({id:uid(),...entry,file:''});
+    toast('Certificate added!','ok');
+  }
+  saveAll(); admCertCancel(); renderAdmCerts();
+  if(S.page==='certificates') renderCerts();
+}
+function delCert(id){
+  if(!confirm('Delete this certificate?')) return;
+  S.certs=S.certs.filter(c=>c.id!==id); saveAll(); renderAdmCerts();
+  if(S.page==='certificates') renderCerts();
+  toast('Certificate removed.','ok');
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN — PROJECTS
+═══════════════════════════════════════════════════════ */
+function renderAdmProjs(){
+  const l=document.getElementById('admProjList'); if(!l) return;
+  l.innerHTML=S.projects.map(p=>`
+    <div class="adm-item">
+      <div class="adm-item-ico">${p.img?`<img src="${esc(p.img)}" alt="">`:(p.icon||'🔬')}</div>
+      <div class="adm-item-meta">
+        <div class="adm-item-title">${esc(p.title)}</div>
+        <div class="adm-item-sub">${esc(p.type||'')} · ${(p.stack||[]).slice(0,3).join(', ')}</div>
+      </div>
+      <div class="adm-item-acts">
+        <button class="adm-ibtn e" onclick="editProj('${p.id}')">✏ Edit</button>
+        <button class="adm-ibtn d" onclick="delProj('${p.id}')">✕ Del</button>
+      </div>
+    </div>`).join('');
+}
+function admProjNew(){ S.editProjId=null; resetProjForm(); document.getElementById('projFormLbl').textContent='NEW PROJECT'; document.getElementById('projForm').classList.add('on'); }
+function admProjCancel(){ document.getElementById('projForm').classList.remove('on'); S.editProjId=null; resetProjForm(); }
+function resetProjForm(){
+  ['pfTitle','pfType','pfDesc','pfStack','pfIcon','pfGit','pfLive'].forEach(i=>document.getElementById(i).value='');
+  clearProjImg(); S.newProjImgData=null; S.newProjImgName=null;
+}
+function clearProjImg(){
+  document.getElementById('pfFile').value='';
+  document.getElementById('pfPreview').classList.remove('on');
+  document.getElementById('pfImgPrev').classList.remove('on');
+  document.getElementById('pfImgPrev').src='';
+  S.newProjImgData=null; S.newProjImgName=null;
+}
+function previewProjImg(inp){
+  const f=inp.files[0]; if(!f) return;
+  if(f.size>8*1024*1024){ toast('Image too large (max 8MB).','err'); clearProjImg(); return; }
+  S.newProjImgName=f.name;
+  document.getElementById('pfFileName').textContent=f.name;
+  document.getElementById('pfPreview').classList.add('on');
+  const reader=new FileReader();
+  reader.onload=e=>{ S.newProjImgData=e.target.result; const img=document.getElementById('pfImgPrev'); img.src=e.target.result; img.classList.add('on'); };
+  reader.readAsDataURL(f);
+}
+function editProj(id){
+  const p=S.projects.find(x=>x.id===id); if(!p) return;
+  S.editProjId=id;
+  document.getElementById('pfTitle').value=p.title;
+  document.getElementById('pfType').value=p.type||'';
+  document.getElementById('pfDesc').value=p.desc||'';
+  document.getElementById('pfStack').value=(p.stack||[]).join(', ');
+  document.getElementById('pfIcon').value=p.icon||'';
+  document.getElementById('pfGit').value=p.git||'';
+  document.getElementById('pfLive').value=p.live||'';
+  document.getElementById('projFormLbl').textContent='EDIT PROJECT';
+  document.getElementById('projForm').classList.add('on');
+}
+function saveProj(){
+  const title=document.getElementById('pfTitle').value.trim();
+  if(!title){ toast('Project title required.','err'); return; }
+  const entry={
+    title, type:document.getElementById('pfType').value.trim(),
+    desc:document.getElementById('pfDesc').value.trim(),
+    stack:document.getElementById('pfStack').value.split(',').map(s=>s.trim()).filter(Boolean),
+    icon:document.getElementById('pfIcon').value.trim()||'🔬',
+    git:document.getElementById('pfGit').value.trim(),
+    live:document.getElementById('pfLive').value.trim(),
+  };
+  if(S.newProjImgData) entry.img=S.newProjImgData;
+  if(S.editProjId){
+    const idx=S.projects.findIndex(p=>p.id===S.editProjId);
+    if(idx>-1) S.projects[idx]={...S.projects[idx],...entry};
+    toast('Project updated!','ok');
+  } else {
+    S.projects.unshift({id:uid(),...entry});
+    toast('Project added!','ok');
+  }
+  saveAll(); admProjCancel(); renderAdmProjs();
+  if(S.page==='projects') renderProjs();
+}
+function delProj(id){
+  if(!confirm('Delete this project?')) return;
+  S.projects=S.projects.filter(p=>p.id!==id); saveAll(); renderAdmProjs();
+  if(S.page==='projects') renderProjs();
+  toast('Project deleted.','ok');
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN — RESUME
+═══════════════════════════════════════════════════════ */
+function renderAdmRes(){
+  const wrap=document.getElementById('resAdmCurrent'); if(!wrap) return;
+  if(S.resumeData){ wrap.style.display='block'; document.getElementById('resAdmName').textContent=S.resumeName||'resume.pdf'; }
+  else wrap.style.display='none';
+}
+function uploadResume(inp){
+  const f=inp.files[0]; if(!f) return;
+  if(f.type!=='application/pdf'){ toast('Please upload a PDF file.','err'); return; }
+  if(f.size>15*1024*1024){ toast('File too large (max 15MB).','err'); return; }
+  S.newResFileName=f.name;
+  document.getElementById('resFileName').textContent=f.name;
+  document.getElementById('resPreview').classList.add('on');
+  const reader=new FileReader();
+  reader.onload=e=>{ S.resumeData=e.target.result; S.resumeName=f.name; saveAll(); renderAdmRes(); toast('Resume uploaded & saved!','ok'); };
+  reader.readAsDataURL(f);
+}
+function clearResFile(){ document.getElementById('resFile').value=''; document.getElementById('resPreview').classList.remove('on'); }
+function delResume(){
+  if(!confirm('Remove current resume?')) return;
+  S.resumeData=null; S.resumeName=null;
+  localStorage.removeItem(LS_RD); localStorage.removeItem(LS_RN);
+  renderAdmRes(); toast('Resume removed.','ok');
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════════ */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } }),{threshold:.1});
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  loadAll();
+  renderProjs();
+  runCounters();
+  setTimeout(()=>document.getElementById('loader').classList.add('gone'), 900);
+
+  // Observe cards for scroll reveal
+  setTimeout(()=>{
+    document.querySelectorAll('.card,.sk-card,.tl-card,.ci,.cert-card,.proj-card').forEach(el=>{
+      el.style.opacity='0'; el.style.transform='translateY(18px)'; el.style.transition='opacity .5s ease,transform .5s ease'; obs.observe(el);
+    });
+  },500);
+});
+</script>
+</body>
+</html>
